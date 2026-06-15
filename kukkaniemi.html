@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kukkaniemi — Rantalafarmin Lomamökit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Rantalafarmin Lomamökit</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html#mokkit" data-i18n="nav_back">← Kaikki mökit</a></li>
+        <li><a href="index.html#yhteystiedot" class="nav-cta" data-i18n="nav_book">Varaa mökki</a></li>
+      </ul>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="fi"><svg width="24" height="15" viewBox="0 0 18 11">
+    <rect width="18" height="11" fill="#fff"/>
+    <rect width="18" height="3" y="4" fill="#003580"/>
+    <rect width="3" height="11" x="5" fill="#003580"/>
+  </svg></button>
+        <button class="lang-btn" data-lang="en"><svg width="24" height="15" viewBox="0 0 60 30">
+    <clipPath id="a"><path d="M0 0v30h60V0z"/></clipPath>
+    <g clip-path="url(#a)">
+      <path d="M0 0v30h60V0z" fill="#012169"/>
+      <path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/>
+      <path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="4"/>
+      <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
+      <path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/>
+    </g>
+  </svg></button>
+        <button class="lang-btn" data-lang="de"> <svg width="24" height="15" viewBox="0 0 5 3">
+    <rect width="5" height="3" fill="#ffce00"/>
+    <rect width="5" height="2" fill="#d00"/>
+    <rect width="5" height="1" fill="#000"/>
+  </svg></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="cottage-hero">
+  <img src="images/kukkaniemi.png" alt="Kukkaniemi">
+  <div class="cottage-hero-overlay"></div>
+  <div class="cottage-hero-content">
+    <div class="cottage-hero-inner">
+      <p class="cottage-eyebrow" data-i18n="kukk_location">Savonlinnasta 65 km etelään, Saimaan/Pihlajaveden rannalla</p>
+      <h1 class="cottage-title">Kukkaniemi</h1>
+      <p class="cottage-subtitle" data-i18n="kukk_subtitle">Hirsirakennusmökki · rakennettu 1995</p>
+      <div class="cottage-badges">
+        <span class="cottage-badge">🛏 9 <span data-i18n="beds">vuodetta</span></span>
+        <span class="cottage-badge">🪵 <span data-i18n="am_sauna_beach">Rantasauna</span></span>
+        <span class="cottage-badge">🚿 <span data-i18n="am_shower">Suihku</span></span>
+        <span class="cottage-badge">🏖️ 30 m</span>
+        <span class="cottage-badge">🛥️ <span data-i18n="am_boat">Oma vene</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cottage-body">
+  <div class="cottage-inner">
+
+    <div class="gallery">
+      <div class="gallery-main" id="gallery-kukk">
+        <img src="images/kukkaniemi.png" class="active" alt="Kukkaniemi">
+        <img src="images/kuk_ulk2i.jpg" alt="Kukkaniemi ulkoa">
+        <img src="images/kukkaylai.jpg" alt="Yläkerta">
+        <img src="images/kukkatupi.jpg" alt="Tupa">
+        <img src="images/kukkakeii.jpg" alt="Keittiö">
+        <img src="images/kuk_saunai.jpg" alt="Sauna">
+        <img src="images/pohjak_kni.jpg" alt="Pohjakartta">
+        <img src="images/pohjak_knyi.jpg" alt="Pohjakartta yläkerta">
+        <button class="gallery-btn gallery-prev" onclick="moveGallery('gallery-kukk',-1)">&#8249;</button>
+        <button class="gallery-btn gallery-next" onclick="moveGallery('gallery-kukk',1)">&#8250;</button>
+        <div class="gallery-counter" id="gallery-kukk-counter">1 / 8</div>
+      </div>
+      <div class="gallery-thumbs" id="gallery-kukk-thumbs">
+        <img src="images/kukkaniemi.png" class="active" onclick="setGallery('gallery-kukk',0)" alt="">
+        <img src="images/kuk_ulk2i.jpg" onclick="setGallery('gallery-kukk',1)" alt="">
+        <img src="images/kukkaylai.jpg" onclick="setGallery('gallery-kukk',2)" alt="">
+        <img src="images/kukkatupi.jpg" onclick="setGallery('gallery-kukk',3)" alt="">
+        <img src="images/kukkakeii.jpg" onclick="setGallery('gallery-kukk',4)" alt="">
+        <img src="images/kuk_saunai.jpg" onclick="setGallery('gallery-kukk',5)" alt="">
+        <img src="images/pohjak_kni.jpg" onclick="setGallery('gallery-kukk',6)" alt="">
+        <img src="images/pohjak_knyi.jpg" onclick="setGallery('gallery-kukk',7)" alt="">
+      </div>
+    </div>
+
+    <div class="cottage-grid">
+
+      <div>
+        <div class="info-block">
+          <p data-i18n="kukk_full_desc">Hirsirakennusmökki, rakennettu 1995. Matala hiekkaranta 30 m. Erillinen rantasauna (38 m²). Oma vene.</p>
+        </div>
+        <div class="info-block">
+          <h4 data-i18n="cp_rooms_title">Huonejärjestely</h4>
+          <p data-i18n="kukk_rooms">2 makuuhuonetta (2 vuodetta kummassakin) + parvi (3 vuodetta) + tupa + keittiö + pesuhuone + pukuhuone + sauna + eteinen + avokuisti</p>
+        </div>
+        <div class="info-block">
+          <h4 data-i18n="cp_amenities_title">Varustelu</h4>
+          <div class="amenities-grid">
+            <span class="amenity-tag" data-i18n="am_light">Sähkövalo</span>
+            <span class="amenity-tag" data-i18n="am_stove">Sähköliesi</span>
+            <span class="amenity-tag" data-i18n="am_fridge">Jääkaappi/pakastin</span>
+            <span class="amenity-tag" data-i18n="am_heating">Sähkölämmitys</span>
+            <span class="amenity-tag" data-i18n="am_fireplace">Varaava takka</span>
+            <span class="amenity-tag" data-i18n="am_water">Lämmin/kylmä vesi</span>
+            <span class="amenity-tag" data-i18n="am_shower">Suihku</span>
+            <span class="amenity-tag" data-i18n="am_wc">WC</span>
+            <span class="amenity-tag" data-i18n="am_micro">Mikroaaltouuni</span>
+            <span class="amenity-tag" data-i18n="am_tv">TV</span>
+            <span class="amenity-tag" data-i18n="am_radio">Radio</span>
+            <span class="amenity-tag" data-i18n="am_dishwasher">Astianpesukone</span>
+            <span class="amenity-tag" data-i18n="am_washing">Pyykinpesukone</span>
+            <span class="amenity-tag" data-i18n="am_dryer">Kuivauskaappi</span>
+            <span class="amenity-tag" data-i18n="am_grill">Ulkogrilli</span>
+            <span class="amenity-tag" data-i18n="am_boat">Oma vene</span>
+            <span class="amenity-tag" data-i18n="am_sauna_beach">Erillinen rantasauna</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="info-block">
+          <h4 data-i18n="cp_pricing_title">Hinnasto 2026 (viikko)</h4>
+          <div class="cottage-price-table">
+            <table>
+              <thead><tr><th data-i18n="th_season">Kausi</th><th data-i18n="th_price">Hinta / viikko</th></tr></thead>
+              <tbody>
+                <tr><td>3.1. – 25.4.2026</td><td class="high">670 €</td></tr>
+                <tr><td>25.4. – 13.6.2026</td><td>740 €</td></tr>
+                <tr><td>13.6. – 29.8.2026</td><td>870 €</td></tr>
+                <tr><td>29.8. – 31.10.2026</td><td>740 €</td></tr>
+                <tr><td>31.10. – 19.12.2026</td><td class="high">670 €</td></tr>
+                <tr><td>19.12.2026 – 2.1.2027</td><td>740 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cottage-extras" data-i18n="kukk_extras">Loppusiivous 100 € · Liinavaatteet 15 € / hlö</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cottage-cta-block">
+      <h3 data-i18n="contact_title">Varaa mökki</h3>
+      <p data-i18n="contact_text">Parhaiten saat varattua itsellesi mökin soittamalla tai kirjoittamalla sähköpostia. Vastaamme tiedusteluihin mahdollisimman pian.</p>
+      <div class="cta-buttons">
+        <a href="tel:0400153128" class="cta-call" data-i18n="cp_call">📞 Soita ja varaa: 0400 153 128</a>
+        <a href="mailto:rantalafarmi@outlook.com" class="cta-email">✉️ rantalafarmi@outlook.com</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p data-i18n-html="footer_text">Rantala Farmi · Mikkolanniementie 115, 58620 Lohilahti · Y-tunnus: 3278270-5<br>puh. 0400 153128 · rantalafarmi@outlook.com · © Rantala Farmi 2026</p>
+</footer>
+
+<script src="translations.js"></script>
+<script>
+function setGallery(id, idx) {
+  var main = document.getElementById(id);
+  var imgs = main.querySelectorAll('img');
+  var thumbs = document.getElementById(id+'-thumbs').querySelectorAll('img');
+  imgs.forEach(function(el){el.classList.remove('active');});
+  thumbs.forEach(function(el){el.classList.remove('active');});
+  imgs[idx].classList.add('active');
+  thumbs[idx].classList.add('active');
+  document.getElementById(id+'-counter').textContent = (idx+1)+' / '+imgs.length;
+}
+function moveGallery(id, dir) {
+  var main = document.getElementById(id);
+  var imgs = main.querySelectorAll('img');
+  var cur = Array.from(imgs).findIndex(function(el){return el.classList.contains('active');});
+  var next = (cur + dir + imgs.length) % imgs.length;
+  setGallery(id, next);
+}
+</script>
+</body>
+</html>

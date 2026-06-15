@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rantafarmin Lomamökit - Saimaan rannalla</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+:root{--forest:#1a2e1a;--pine:#2d4a2d;--moss:#4a7c59;--text:#1a1a18;--muted:#5a5a52;}
+body{font-family:'Playfair Display',Georgia,serif;color:#e8e2d4;background:linear-gradient(160deg,#0d1f0d 0%,#1a3a2a 50%,#0d2233 100%) fixed;background-size:cover;min-height:100vh;font-size:16px;line-height:1.6;html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+}
+a{text-decoration:none;color:inherit;}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:100;background:rgba(13,31,13,0.97);backdrop-filter:blur(8px);padding:0 2rem;}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:70px;width:100%;}
+.nav-logo{font-family:'Playfair Display',Georgia,serif;color:#ffffff;font-size:1.7rem;}
+.nav-right{display:flex;align-items:center;gap:1.5rem;}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center;}
+.nav-links a{color:#ffffff;font-size:1.0rem;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:#d4c9a8;}
+.nav-cta{background:#4a7c59;color:#fff!important;padding:0.5rem 1.25rem;border-radius:4px;}
+
+/* Language switcher */
+.lang-switcher{display:flex;gap:3px;}
+.lang-btn{background:transparent;border:none;font-size:1.4rem;padding:0.1rem 0.2rem;border-radius:4px;cursor:pointer;transition:all 0.2s;opacity:0.45;line-height:1;}
+.lang-btn:hover{opacity:0.8;}
+.lang-btn.active{opacity:1;}
+
+/* Hero (index) */
+.hero{min-height:92vh; background: linear-gradient(160deg, rgba(13,31,13,0.8) 0%, rgba(26,58,42,0.8) 50%, rgba(13,34,51,0.8) 100%), url("images/ilmaki.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+  .overlay-img {
+  position: absolute;
+  top: 20px;       /* Etäisyys yläreunasta */
+  right: 20px;     /* Etäisyys oikeasta reunasta */
+  width: 150px;    /* Säädä kuvan leveys sopivaksi */
+  height: auto;
+  z-index: 10;     /* Tuo kuvan muiden elementtien päälle */
+}
+.hero-inner{max-width:1100px;margin:0 auto;padding:4rem 2rem;}
+.hero-eyebrow{font-size:1.0rem;letter-spacing:0.2em;text-transform:uppercase;color:#7aab8a;margin-bottom:1.5rem;}
+.hero-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.8rem,5vw,5rem);color:#e8e2d4;line-height:1.1;margin-bottom:1.5rem;}
+.hero-title em{font-style:italic;color:#7aab8a;}
+.hero-desc{font-size:1.1rem;color:#ffffff;max-width:520px;line-height:1.8;margin-bottom:2.5rem;font-weight:300;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:#4a7c59;color:#fff;padding:0.85rem 2rem;border-radius:4px;font-size:1.1rem;letter-spacing:0.05em;transition:all 0.2s;display:inline-flex; align-items: center;
+  justify-content: center;}
+.btn-primary:hover{background:#3a6248;transform:translateY(-1px);}
+.btn-outline{border:4px solid rgba(255, 255, 255, 0.404);color:#ffffff;padding:0.85rem 2rem;border-radius:4px;font-size:1.1rem;transition:all 0.2s;display:inline-block;}
+.btn-outline:hover{border-color:rgba(255,255,255,0.4);color:#fff;}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:3rem;border-top:1px solid rgba(255,255,255,0.08);}
+.stat-val{font-family:'Playfair Display',Georgia,serif;font-size:2.2rem;color:#e8e2d4;}
+.stat-label{font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:#6a8a7a;margin-top:0.2rem;}
+
+.intro-band{background:transparent;color:#f5f0e8;padding:3rem 2rem;}
+.intro-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:4rem;}
+.intro-text{flex:1;}
+.intro-text h2{font-family:'Playfair Display',Georgia,serif;font-size:1.8rem;margin-bottom:1rem;color:#ffffff;}
+.intro-text p{color:#ffffff;font-weight:300;font-size:0.95rem;line-height:1.9;}
+.intro-contact{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:1.5rem 2rem;min-width:260px;}
+.intro-contact h3{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:#7aab8a;margin-bottom:1rem;}
+.contact-item{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;color:#c8d4c4;font-size:0.9rem;}
+.contact-item .ci-icon{width:32px;height:32px;background:rgba(74,124,89,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.contact-item a{color:#c8d4c4;}
+
+/* Sections */
+.section{padding:5rem 2rem;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-eyebrow{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:#7aab8a;margin-bottom:0.75rem;}
+.section-title{font-family:'Playfair Display',Georgia,serif;font-size:2.5rem;color:#ffffff;margin-bottom:1rem;}
+.section-lead{color:#ffffff;font-size:1rem;font-weight:300;max-width:560px;line-height:1.9;margin-bottom:3rem;}
+
+/* Cottage cards */
+.mokki-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+.mokki-card{background:#fff;border-radius:12px;overflow:hidden;border:0.5px solid #e0dbd2;transition:all 0.3s;display:block;color:var(--text);}
+.mokki-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.25);}
+.mokki-img-wrap{height:240px;position:relative;overflow:hidden;background:#1a3a3a;}
+.mokki-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s;}
+.mokki-card:hover .mokki-img-wrap img{transform:scale(1.04);}
+.mokki-badge{position:absolute;top:1rem;right:1rem;background:rgba(26,46,26,0.85);color:#ffffff;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.35rem 0.75rem;border-radius:20px;z-index:2;}
+.mokki-body{padding:1.5rem;}
+.mokki-name{font-family:'Playfair Display',Georgia,serif;font-size:1.4rem;color:var(--forest);margin-bottom:0.5rem;}
+.mokki-desc{font-size:0.88rem;color:var(--muted);line-height:1.75;margin-bottom:1rem;}
+.mokki-specs{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.25rem;}
+.spec-tag{display:flex;align-items:center;gap:0.3rem;font-size:0.78rem;color:#4a7c59;background:#e8f2ea;padding:0.3rem 0.7rem;border-radius:20px;}
+.mokki-price{display:flex;align-items:baseline;gap:0.4rem;margin-bottom:1rem;}
+.price-from{font-size:0.75rem;color:var(--muted);}
+.price-val{font-family:'Playfair Display',Georgia,serif;font-size:1.6rem;color:var(--forest);}
+.price-unit{font-size:0.78rem;color:var(--muted);}
+.mokki-cta{display:block;text-align:center;background:var(--forest);color:#ffffff;padding:0.75rem;border-radius:6px;font-size:1.0rem;letter-spacing:0.05em;transition:background 0.2s;}
+.mokki-cta:hover{background:#2d4a2d;}
+
+/* Features */
+.features{background:transparent;padding:5rem 2rem;}
+.features-inner{max-width:1100px;margin:0 auto;}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:3rem;}
+.feat-card{background:rgba(255,255,255,0.05);padding:2rem 1.5rem;border-radius:10px;border:0.5px solid rgba(255,255,255,0.1);}
+.feat-icon{font-size:1.8rem;margin-bottom:1rem;}
+.feat-title{font-size:1rem;font-weight:500;color:#d4c9a8;margin-bottom:0.5rem;}
+.feat-text{font-size:0.85rem;color:#8faaa0;line-height:1.75;}
+
+/* Location */
+.location{background:transparent;padding:5rem 2rem;}
+.location-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.location-map-placeholder{background:rgba(255,255,255,0.04);border-radius:12px;height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7aab8a;border:0.5px solid rgba(255,255,255,0.1);}
+.distance-list{list-style:none;margin-top:1.5rem;}
+.distance-list li{display:flex;justify-content:space-between;padding:0.7rem 0;border-bottom:0.5px solid rgba(255,255,255,0.1);font-size:0.9rem;color:#8faaa0;}
+.distance-list li:last-child{border:none;}
+.distance-list .dest{color:#c8d4c4;}
+.distance-list .km{font-weight:500;color:#7aab8a;}
+
+/* Pricing */
+.pricing{background:transparent;padding:5rem 2rem;}
+.pricing-inner{max-width:1100px;margin:0 auto;}
+.pricing-tabs{display:flex;gap:0.5rem;margin-bottom:2rem;background:rgba(255,255,255,0.08);padding:0.35rem;border-radius:8px;width:fit-content;}
+.tab-btn{padding:0.5rem 1.25rem;border-radius:6px;font-size:1.0rem;cursor:pointer;border:none;background:transparent;color:#ffffff;transition:all 0.2s;font-family:'Inter',sans-serif;}
+.tab-btn.active{background:rgba(255,255,255,0.15);color:#d4c9a8;font-weight:500;}
+.price-table{background:#fff;border-radius:12px;overflow:hidden;border:0.5px solid #e0dbd2;}
+.price-table table{width:100%;border-collapse:collapse;font-size:0.9rem;}
+.price-table th{background:var(--forest);color:#ffffff;padding:1rem 1.25rem;text-align:left;font-weight:400;font-size:1.0rem;letter-spacing:0.08em;}
+.price-table td{padding:0.85rem 1.25rem;border-bottom:0.5px solid #f0ece4;color:var(--text);}
+.price-table tr:last-child td{border:none;}
+.price-table tr:hover td{background:#faf7f2;}
+.price-table .high{color:#4a7c59;font-weight:500;}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:1rem;}
+.extra-item{background:rgba(255,255,255,0.05);border-radius:6px;padding:0.75rem 1rem;font-size:1.0rem;color:#ffffff;border:0.5px solid rgba(255,255,255,0.08);}
+.extra-val{font-weight:500;color:#ffffff;}
+
+/* Contact */
+.contact{background:transparent;padding:5rem 2rem;text-align:center;}
+.contact-inner{max-width:700px;margin:0 auto;}
+.contact h2{font-family:'Playfair Display',Georgia,serif;font-size:2.5rem;color:#ffffff;margin-bottom:1rem;}
+.contact p{color:#ffffff;font-weight:300;font-size:0.95rem;line-height:1.9;margin-bottom:2.5rem;}
+.contact-cards{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.contact-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:1.5rem 2.5rem;color:#c8d4c4;}
+.contact-card .cc-label{font-size:1.0rem;letter-spacing:0.15em;text-transform:uppercase;color:#7aab8a;margin-bottom:0.5rem;}
+.contact-card .cc-val{font-size:1.1rem;color:#ffffff;}
+.contact-card a{color:#ffffff;}
+
+/* Footer */
+footer{background:#0a160a;padding:2rem;text-align:center;}
+footer p{color:#ffffff;font-size:1.0rem;line-height:1.8;}
+
+/* ── Cottage detail pages ── */
+.cottage-hero{position:relative;height:65vh;min-height:380px;overflow:hidden;}
+.cottage-hero img{width:100%;height:100%;object-fit:cover;display:block;}
+.cottage-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,31,13,0.2) 0%,rgba(13,31,13,0.75) 100%);}
+.cottage-hero-content{position:absolute;bottom:0;left:0;right:0;padding:2.5rem 2rem;}
+.cottage-hero-inner{max-width:1100px;margin:0 auto;}
+.cottage-eyebrow{font-size:1.0rem;letter-spacing:0.18em;text-transform:uppercase;color:#ffffff;margin-bottom:0.6rem;}
+.cottage-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.4rem,4vw,4rem);color:#e8e2d4;line-height:1.1;margin-bottom:0.4rem;}
+.cottage-subtitle{color:#8faaa0;font-size:0.92rem;}
+.cottage-badges{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem;}
+.cottage-badge{background:rgba(13,31,13,0.8);color:#7aab8a;font-size:0.75rem;padding:0.35rem 0.85rem;border-radius:20px;border:0.5px solid rgba(74,124,89,0.4);}
+
+.cottage-body{padding:4rem 2rem;}
+.cottage-inner{max-width:1100px;margin:0 auto;}
+.cottage-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+
+.info-block{margin-bottom:2rem;}
+.info-block h4{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:#7aab8a;margin-bottom:0.85rem;padding-bottom:0.5rem;border-bottom:0.5px solid rgba(255,255,255,0.1);}
+.info-block p{color:#ffffff;font-size:0.9rem;line-height:1.8;}
+
+.amenities-grid{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.25rem;}
+.amenity-tag{font-size:0.8rem;background:rgba(74,124,89,0.12);color:#7aab8a;padding:0.3rem 0.75rem;border-radius:20px;border:0.5px solid rgba(74,124,89,0.25);}
+
+.cottage-price-table{background:#fff;border-radius:10px;overflow:hidden;border:0.5px solid #e0dbd2;}
+.cottage-price-table table{width:100%;border-collapse:collapse;font-size:0.9rem;}
+.cottage-price-table th{background:var(--forest);color:#d4c9a8;padding:0.85rem 1.25rem;text-align:left;font-weight:400;font-size:0.78rem;letter-spacing:0.08em;}
+.cottage-price-table td{padding:0.78rem 1.25rem;border-bottom:0.5px solid #f0ece4;color:var(--text);}
+.cottage-price-table tr:last-child td{border:none;}
+.cottage-price-table .high{color:#4a7c59;font-weight:500;}
+.cottage-extras{font-size:0.82rem;color:#8faaa0;margin-top:0.75rem;}
+
+.cottage-cta-block{margin-top:3.5rem;padding-top:3rem;border-top:0.5px solid rgba(255,255,255,0.1);}
+.cottage-cta-block h3{font-family:'Playfair Display',Georgia,serif;font-size:1.8rem;color:#d4c9a8;margin-bottom:0.5rem;}
+.cottage-cta-block p{color:#8faaa0;font-size:0.92rem;margin-bottom:1.5rem;max-width:560px;}
+.cta-buttons{display:flex;gap:1rem;flex-wrap:wrap;}
+.cta-call{display:inline-block;background:var(--forest);color:#d4c9a8;padding:0.9rem 2rem;border-radius:6px;font-size:0.9rem;transition:background 0.2s;}
+.cta-call:hover{background:#2d4a2d;}
+.cta-email{display:inline-block;border:1px solid rgba(255,255,255,0.2);color:#c8d4c4;padding:0.9rem 2rem;border-radius:6px;font-size:0.9rem;transition:all 0.2s;}
+.cta-email:hover{border-color:rgba(255,255,255,0.4);color:#fff;}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cottage-grid { grid-template-columns: 1fr; }
+    .location-inner { grid-template-columns: 1fr; }
+    .intro-inner { flex-direction: column; gap: 2rem; }
+
+    /* Navigaatio mobiilissa: yksirivi logo | Varaa mökki | liput */
+    nav { padding: 0 1rem; }
+    .nav-inner { height: 56px; min-height: 56px; flex-wrap: nowrap; }
+    .nav-logo { font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+    .nav-links li:nth-child(1),
+    .nav-links li:nth-child(2),
+    .nav-links li:nth-child(3) { display: none; }
+    .nav-links { gap: 0; }
+    .nav-right { gap: 0.6rem; }
+    .nav-cta { padding: 0.4rem 0.8rem; font-size: 0.8rem; white-space: nowrap; }
+    .lang-btn { font-size: 1.1rem; }
+
+    /* Piilotetaan koristekuva mobiilissa */
+    .overlay-img { display: none !important; }
+
+    /* Hero mobiilissa */
+    .hero-inner {
+        padding: 2rem 1rem;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+}
+
+
+        
+    </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Rantalafarmin Lomamökit</div>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#mokkit" data-i18n="nav_cottages">Mökit</a></li>
+        <li><a href="#sijainti" data-i18n="nav_location">Sijainti</a></li>
+        <li><a href="#hinnasto" data-i18n="nav_pricing">Hinnasto</a></li>
+        <li><a href="#yhteystiedot" class="nav-cta" data-i18n="nav_book">Varaa mökki</a></li>
+      </ul>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="fi"><svg width="24" height="15" viewBox="0 0 18 11">
+    <rect width="18" height="11" fill="#fff"/>
+    <rect width="18" height="3" y="4" fill="#003580"/>
+    <rect width="3" height="11" x="5" fill="#003580"/>
+  </svg></button>
+        <button class="lang-btn" data-lang="en"><svg width="24" height="15" viewBox="0 0 60 30">
+    <clipPath id="a"><path d="M0 0v30h60V0z"/></clipPath>
+    <g clip-path="url(#a)">
+      <path d="M0 0v30h60V0z" fill="#012169"/>
+      <path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/>
+      <path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="4"/>
+      <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
+      <path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/>
+    </g>
+  </svg></button>
+        <button class="lang-btn" data-lang="de"> <svg width="24" height="15" viewBox="0 0 5 3">
+    <rect width="5" height="3" fill="#ffce00"/>
+    <rect width="5" height="2" fill="#d00"/>
+    <rect width="5" height="1" fill="#000"/>
+  </svg></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <img src="images/karttap.gif" class="overlay-img" alt="koristekuva">
+  <div class="hero-inner">
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">📍 Lohilahti, Etelä-Savo — Saimaa</p>
+    <h1 class="hero-title"><span data-i18n="hero_title">Luonnonrauha</span><br><em data-i18n="hero_em">Saimaan rannalla</em></h1>
+    <p class="hero-desc" data-i18n="hero_desc">Kolme nykyaikaisilla mukavuuksilla varustettua hirsimökkiä puhdasvetisen Saimaan äärellä — täydellinen paikka irtiotolle arjesta.</p>
+    <div class="hero-actions">
+      <a href="#mokkit" class="btn-primary" data-i18n="btn_explore">Tutustu mökkeihin</a>
+      <a href="#yhteystiedot" class="btn-outline" data-i18n="btn_enquire">Tiedustele vapaita aikoja</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val">3</div><div class="stat-label" data-i18n="stat1_label">Mökkiä varattavana</div></div>
+      <div><div class="stat-val">310 km</div><div class="stat-label" data-i18n="stat2_label">Helsingistä</div></div>
+      <div><div class="stat-val">25+ v</div><div class="stat-label" data-i18n="stat3_label">Vuokratoimintaa</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="intro-band">
+  <div class="intro-inner">
+    <div class="intro-text">
+      <h2 data-i18n="intro_title">Mökkejä ympärivuotiseen käyttöön</h2>
+      <p data-i18n="intro_text">Meillä saat nauttia juuri siitä, mitä monet mökkilomaltaan haluavat: luonnonrauhaa, vesistön ja metsän antimia automatkan päässä palveluista. Mökit ovat nykyaikaisin mukavuuksin varusteltuja hirsimökkejä puhdasvetisen Saimaan rannalla.</p>
+    </div>
+    <div class="intro-contact">
+      <h3 data-i18n="intro_contact_title">Varaukset ja tiedustelut</h3>
+      <div class="contact-item"><div class="ci-icon">📞</div><div><strong>0400 153 128</strong></div></div>
+      <div class="contact-item"><div class="ci-icon">✉️</div><div><a href="mailto:rantalafarmi@outlook.com">rantalafarmi@outlook.com</a></div></div>
+      <div class="contact-item"><div class="ci-icon">📍</div><div>Mikkolanniementie 115<br>58620 Lohilahti</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="mokkit">
+  <div class="section-inner">
+    <p class="section-eyebrow" data-i18n="mokkit_eyebrow">Vuokrattavat mökit</p>
+    <h2 class="section-title" data-i18n="mokkit_title">Kolme erillistä mökkiä</h2>
+    <p class="section-lead" data-i18n="mokkit_lead">Kaikki mökit sijaitsevat Saimaan/Pihlajaveden rannalla, noin 65 km Savonlinnasta etelään. Jokaisessa mökissä on oma vene käytössä.</p>
+    <div class="mokki-grid">
+
+      <a class="mokki-card" href="harjuranta.html">
+        <div class="mokki-img-wrap">
+          <img src="images/harjuranta.png" alt="Harjuranta">
+          <div class="mokki-badge">8 hlöä</div>
+        </div>
+        <div class="mokki-body">
+          <div class="mokki-name">Harjuranta</div>
+          <div class="mokki-desc" data-i18n="harj_desc">Hirsirakennusmökki v. 1999. Lapsiystävällinen matala hiekkaranta 25 m. Oma vene. 2 makuuhuonetta + makuuparvi.</div>
+          <div class="mokki-specs">
+            <span class="spec-tag">🛏 8 <span data-i18n="beds">vuodetta</span></span>
+            <span class="spec-tag">🪵 Sauna</span>
+            <span class="spec-tag">🚿 <span data-i18n="am_shower">Suihku</span></span>
+            <span class="spec-tag">🍽 <span data-i18n="am_dishwasher">Astianpesukone</span></span>
+          </div>
+          <div class="mokki-price"><span class="price-from" data-i18n="from">alkaen</span><span class="price-val">580 €</span><span class="price-unit" data-i18n="per_week">/ viikko</span></div>
+          <span class="mokki-cta" data-i18n="see_details">Katso tiedot ja hinnasto →</span>
+        </div>
+      </a>
+
+      <a class="mokki-card" href="kukkaniemi.html">
+        <div class="mokki-img-wrap">
+          <img src="images/kukkaniemi.png" alt="Kukkaniemi">
+          <div class="mokki-badge">9 hlöä</div>
+        </div>
+        <div class="mokki-body">
+          <div class="mokki-name">Kukkaniemi</div>
+          <div class="mokki-desc" data-i18n="kukk_desc">Hirsirakennusmökki v. 1995 + erillinen rantasauna. Hiekkaranta 30 m. Oma vene. 2 makuuhuonetta + parvi.</div>
+          <div class="mokki-specs">
+            <span class="spec-tag">🛏 9 <span data-i18n="beds">vuodetta</span></span>
+            <span class="spec-tag">🪵 <span data-i18n="am_sauna_beach">Rantasauna</span></span>
+            <span class="spec-tag">🚿 <span data-i18n="am_shower">Suihku</span></span>
+            <span class="spec-tag">🍽 <span data-i18n="am_dishwasher">Astianpesukone</span></span>
+          </div>
+          <div class="mokki-price"><span class="price-from" data-i18n="from">alkaen</span><span class="price-val">670 €</span><span class="price-unit" data-i18n="per_week">/ viikko</span></div>
+          <span class="mokki-cta" data-i18n="see_details">Katso tiedot ja hinnasto →</span>
+        </div>
+      </a>
+
+      <a class="mokki-card" href="vaarasaari.html">
+        <div class="mokki-img-wrap">
+          <img src="images/vaarasaari.png" alt="Vääräsaari">
+          <div class="mokki-badge">7 hlöä</div>
+        </div>
+        <div class="mokki-body">
+          <div class="mokki-name">Vääräsaari</div>
+          <div class="mokki-desc" data-i18n="vaara_desc">Mökki v. 1992 + erillinen rantasauna + aitta. Kaunis järvimaisema. Hiekkaranta 15 m. Oma vene.</div>
+          <div class="mokki-specs">
+            <span class="spec-tag">🛏 7 <span data-i18n="beds">vuodetta</span></span>
+            <span class="spec-tag">🪵 <span data-i18n="am_sauna_beach">Rantasauna</span></span>
+            <span class="spec-tag">🏠 <span data-i18n="am_barn">Aitta</span></span>
+            <span class="spec-tag">📺 TV + DVD</span>
+          </div>
+          <div class="mokki-price"><span class="price-from" data-i18n="from">alkaen</span><span class="price-val">450 €</span><span class="price-unit" data-i18n="per_week">/ viikko</span></div>
+          <span class="mokki-cta" data-i18n="see_details">Katso tiedot ja hinnasto →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-inner">
+    <p class="section-eyebrow" data-i18n="feat_eyebrow">Varustelu</p>
+    <h2 class="section-title" data-i18n="feat_title">Kaikki tarvittava mukana</h2>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon">🛥️</div><div class="feat-title" data-i18n="feat1_title">Oma vene</div><div class="feat-text" data-i18n="feat1_text">Jokaisessa mökissä on oma vene vapaaseen käyttöön — tutustu Saimaan saaristo rauhassa.</div></div>
+      <div class="feat-card"><div class="feat-icon">🪵</div><div class="feat-title" data-i18n="feat2_title">Sauna rannalla</div><div class="feat-text" data-i18n="feat2_text">Kukkaniemessä ja Vääräsaaressa erillinen rantasauna. Harjurannassa sauna mökissä.</div></div>
+      <div class="feat-card"><div class="feat-icon">🏖️</div><div class="feat-title" data-i18n="feat3_title">Hiekkaranta</div><div class="feat-text" data-i18n="feat3_text">Matala, kova hiekkapohjainen ranta — ihanteellinen lapsille ja uimiselle.</div></div>
+      <div class="feat-card"><div class="feat-icon">❄️</div><div class="feat-title" data-i18n="feat4_title">Ympärivuotinen käyttö</div><div class="feat-text" data-i18n="feat4_text">Sähkölämmitys, varaava takka ja kaikki mukavuudet myös talvivierailuille.</div></div>
+      <div class="feat-card"><div class="feat-icon">🍳</div><div class="feat-title" data-i18n="feat5_title">Täysin varusteltu keittiö</div><div class="feat-text" data-i18n="feat5_text">Astianpesukone, pyykinpesukone, mikroaaltouuni, jääkaappi/pakastin.</div></div>
+      <div class="feat-card"><div class="feat-icon">🌲</div><div class="feat-title" data-i18n="feat6_title">Luonnonrauha</div><div class="feat-text" data-i18n="feat6_text">Naapuri 100–160 m. Palvelut 6 km. Helsinki vain 310 km.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="sijainti">
+  <div class="location-inner">
+    <div>
+      <p class="section-eyebrow" data-i18n="loc_eyebrow">Sijainti</p>
+      <h2 class="section-title" data-i18n-html="loc_title">Etelä-Savo,<br>Saimaan rannalla</h2>
+      <p style="color:#ffffff;font-size:1.0rem;line-height:1.9;margin-bottom:1.5rem;" data-i18n="loc_desc">Mökit sijaitsevat Lohilahdessa, Savonlinnasta 65 km etelään. Osoite: Mikkolanniementie 115, 58620 Lohilahti.</p>
+      <ul class="distance-list">
+        <li><span class="dest" data-i18n="dest_hki">Helsinki</span><span class="km">310 km</span></li>
+        <li><span class="dest" data-i18n="dest_svl">Savonlinna</span><span class="km">65 km</span></li>
+        <li><span class="dest" data-i18n="dest_shop">Lähikauppa</span><span class="km">6 km</span></li>
+        <li><span class="dest" data-i18n="dest_rest">Ravintola</span><span class="km">6 km</span></li>
+        <li><span class="dest" data-i18n="dest_bus">Linja-autopysäkki</span><span class="km">30 km</span></li>
+        <li><span class="dest" data-i18n="dest_train">Rautatieasema</span><span class="km">65 km</span></li>
+      </ul>
+    </div>
+    <div class="location-map-placeholder">
+      <div style="font-size:3rem;opacity:0.4;margin-bottom:1rem;">🗺️</div>
+      <p style="font-weight:500;color:#7aab8a;margin-bottom:0.5rem;">Lohilahti, Etelä-Savo</p>
+      <p style="font-size:0.85rem;color:#5a8a6a;">Mikkolanniementie 115<br>58620 Lohilahti</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="hinnasto">
+  <div class="pricing-inner">
+    <p class="section-eyebrow" data-i18n="pricing_eyebrow">Hinnat 2026</p>
+    <h2 class="section-title" data-i18n="pricing_title">Hinnasto</h2>
+    <p class="section-lead" style="margin-bottom:2rem;" data-i18n="pricing_lead">Kaikki hinnat viikolta. Lyhyemmistä jaksoista sopimuksen mukaan.</p>
+    <div class="pricing-tabs">
+      <button class="tab-btn active" onclick="showTab('harj',this)">Harjuranta</button>
+      <button class="tab-btn" onclick="showTab('kukk',this)">Kukkaniemi</button>
+      <button class="tab-btn" onclick="showTab('vaara',this)">Vääräsaari</button>
+    </div>
+    <div id="tab-harj" class="price-table"><table><thead><tr><th data-i18n="th_season">Kausi</th><th data-i18n="th_price">Hinta / viikko</th></tr></thead><tbody>
+      <tr><td>3.1. – 25.4.2026</td><td class="high">580 €</td></tr>
+      <tr><td>25.4. – 13.6.2026</td><td>650 €</td></tr>
+      <tr><td>13.6. – 29.8.2026</td><td>790 €</td></tr>
+      <tr><td>29.8. – 31.10.2026</td><td>650 €</td></tr>
+      <tr><td>31.10. – 19.12.2026</td><td class="high">580 €</td></tr>
+      <tr><td>19.12.2026 – 2.1.2027</td><td>650 €</td></tr>
+    </tbody></table></div>
+    <div id="tab-kukk" class="price-table" style="display:none"><table><thead><tr><th data-i18n="th_season">Kausi</th><th data-i18n="th_price">Hinta / viikko</th></tr></thead><tbody>
+      <tr><td>3.1. – 25.4.2026</td><td class="high">670 €</td></tr>
+      <tr><td>25.4. – 13.6.2026</td><td>740 €</td></tr>
+      <tr><td>13.6. – 29.8.2026</td><td>870 €</td></tr>
+      <tr><td>29.8. – 31.10.2026</td><td>740 €</td></tr>
+      <tr><td>31.10. – 19.12.2026</td><td class="high">670 €</td></tr>
+      <tr><td>19.12.2026 – 2.1.2027</td><td>740 €</td></tr>
+    </tbody></table></div>
+    <div id="tab-vaara" class="price-table" style="display:none"><table><thead><tr><th data-i18n="th_season">Kausi</th><th data-i18n="th_price">Hinta / viikko</th></tr></thead><tbody>
+      <tr><td>25.4. – 13.6.2026</td><td>480 €</td></tr>
+      <tr><td>13.6. – 29.8.2026</td><td>600 €</td></tr>
+      <tr><td>29.8. – 31.10.2026</td><td>480 €</td></tr>
+      <tr><td>31.10. – 19.12.2026</td><td class="high">450 €</td></tr>
+      <tr><td>19.12.2026 – 2.1.2027</td><td>480 €</td></tr>
+    </tbody></table></div>
+    <div class="extras">
+      <div class="extra-item"><span data-i18n="extra_cleaning">Loppusiivous</span> <span class="extra-val">80–100 €</span></div>
+      <div class="extra-item"><span data-i18n="extra_linen">Liinavaatteet</span> <span class="extra-val">15 € / <span data-i18n="beds">vuodetta</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="yhteystiedot">
+  <div class="contact-inner">
+    <h2 data-i18n="contact_title">Varaa mökki</h2>
+    <p data-i18n="contact_text">Parhaiten saat varattua itsellesi mökin soittamalla tai kirjoittamalla sähköpostia. Vastaamme tiedusteluihin mahdollisimman pian.</p>
+    <div class="contact-cards">
+      <div class="contact-card"><div class="cc-label" data-i18n="contact_phone_label">Puhelin</div><div class="cc-val"><a href="tel:0400153128">0400 153 128</a></div></div>
+      <div class="contact-card"><div class="cc-label" data-i18n="contact_email_label">Sähköposti</div><div class="cc-val"><a href="mailto:rantalafarmi@outlook.com">rantalafarmi@outlook.com</a></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-i18n-html="footer_text">Rantala Farmi · Mikkolanniementie 115, 58620 Lohilahti · Y-tunnus: 3278270-5<br>puh. 0400 153128 · rantalafarmi@outlook.com · © Rantala Farmi 2026</p>
+</footer>
+
+<script src="translations.js"></script>
+<script>
+function showTab(id,btn){
+  ['harj','kukk','vaara'].forEach(function(t){document.getElementById('tab-'+t).style.display='none';});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('tab-'+id).style.display='block';
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
